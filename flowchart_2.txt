@@ -1,0 +1,91 @@
+====================================================================
+FLOWCHART: WILDLIFE RESERVE SIMULATION EXECUTION & VALIDATION FLOW
+====================================================================
+
+                     +-----------------------+
+                     |         START         |
+                     +-----------+-----------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Define Abstract Base Class: Animal(ABC)         |
+        | - Private attr: __health_level                  |
+        | - @property & @health_level.setter (0..100)     |
+        | - @abstractmethod: make_sound(), eat()          |
+        +------------------------+------------------------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Define Subclasses (Inheritance via super())     |
+        | - Lion(mane_size)                               |
+        | - Elephant(tusk_length)                         |
+        | - Parrot(wing_span)                             |
+        | (Each overrides make_sound() and eat())         |
+        +------------------------+------------------------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Instantiate Objects:                            |
+        | - simba = Lion("Simba", 5, "Large Golden", 95)  |
+        | - dumbo = Elephant("Dumbo", 12, 1.4, 88)        |
+        | - rio   = Parrot("Rio", 3, 0.45, 92)            |
+        +------------------------+------------------------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Health Setter Validation Flow (@health_level)   |
+        | Input: value                                    |
+        +------------------------+------------------------+
+                                 |
+                                 v
+                    /-------------------------\
+                   / Is value int or float?    \--- NO ---> [Raise ValueError]
+                   \---------------------------/
+                                 | YES
+                                 v
+                    /-------------------------\
+                   / Is 0 <= value <= 100?     \--- NO ---> [Raise ValueError]
+                   \---------------------------/            (Caught for 150 & -10)
+                                 | YES
+                                 v
+               +-----------------------------------+
+               | self.__health_level = int(value)  |
+               | (Simba updated: 95% -> 80%)       |
+               +-----------------+-----------------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Private Attribute Access Test                   |
+        | Attempt: simba.__health_level                   |
+        | Result : Name mangling blocks direct access ->  |
+        |          Raises & catches AttributeError        |
+        +------------------------+------------------------+
+                                 |
+                                 v
+        +-------------------------------------------------+
+        | Call daily_routine([simba, dumbo, rio])         |
+        +------------------------+------------------------+
+                                 |
+                                 v
+                 +-------------------------------+
+                 | Loop: For animal in list      |<---------+
+                 +---------------+---------------+          |
+                                 |                          |
+                                 v                          |
+                    /-------------------------\             |
+                   / More animals in list?     \            |
+                   \---------------------------/            |
+                      | YES                  | NO           |
+                      v                      |              |
+        +---------------------------+        |              |
+        | print(animal) [__str__]   |        |              |
+        | animal.make_sound()       |        |              |
+        | animal.eat()              |        |              |
+        +-------------+-------------+        |              |
+                      |                      |              |
+                      +----------------------+--------------+
+                                             |
+                                             v
+                                 +-----------------------+
+                                 |         STOP          |
+                                 +-----------------------+
